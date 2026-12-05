@@ -1,7 +1,6 @@
-import { resultsCounters, resultsTableRows, resultsMilestones } from '../data';
+import { resultsCounters, resultsTableRows } from '../data';
 import { FadeIn } from './FadeIn';
 import { AnimatedCounter } from './AnimatedCounter';
-import { CheckCircle2 } from 'lucide-react';
 
 export function Results() {
   return (
@@ -51,7 +50,7 @@ export function Results() {
         </div>
 
         {/* Consolidated Results Table */}
-        <FadeIn delay={0.14} className="mb-14">
+        <FadeIn delay={0.14}>
           <div className="bg-brand-black border border-brand-gold/20 rounded-[14px] overflow-hidden">
             <div className="px-6 md:px-8 py-5 border-b border-brand-gold/15 flex flex-wrap items-center justify-between gap-3">
               <h3 className="text-xl md:text-2xl font-heading font-bold text-brand-ivory">
@@ -102,27 +101,6 @@ export function Results() {
           </div>
         </FadeIn>
 
-        {/* Key Milestones */}
-        <FadeIn delay={0.2}>
-          <div className="pt-8 border-t border-brand-gold/15">
-            <h3 className="text-xl md:text-2xl font-heading font-bold text-brand-gold-light mb-6">
-              Marcos de Estrutura &amp; Criativos Campeões
-            </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
-              {resultsMilestones.map((milestone, idx) => (
-                <div
-                  key={idx}
-                  className="flex items-start gap-3.5 bg-brand-black/60 border border-brand-gold/15 rounded-[12px] p-5"
-                >
-                  <CheckCircle2 className="w-5 h-5 text-brand-gold shrink-0 mt-0.5" />
-                  <p className="text-sm md:text-base text-brand-ivory/90 leading-relaxed font-medium">
-                    {milestone}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </FadeIn>
       </div>
     </section>
   );

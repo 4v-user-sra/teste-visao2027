@@ -247,21 +247,157 @@ export const vision2027Data = {
   ]
 };
 
-export const seasonalityStrip = [
+export interface SeasonalityMonth {
+  index: string;
+  month: string;
+  theme: string;
+  dates: string[];
+  behavior: string;
+  focus: string;
+  channels: string;
+}
+
+export const seasonalityStrip: SeasonalityMonth[] = [
   {
+    index: "01",
     month: "Janeiro",
-    dates: ["06/01 • Reabertura"],
-    summary: "Reabertura em 06/01 depois do recesso; férias escolares (famílias em casa à noite); orçamento apertado → combos de valor percebido."
+    theme: "Reabertura & Valor Percebido",
+    dates: ["06/01 · Reabertura pós-recesso", "Férias escolares"],
+    behavior: "Famílias em casa à noite, orçamento apertado após as festas de fim de ano e busca por custo-benefício.",
+    focus: "Reativar base de 2026 nas 2 primeiras semanas com combos família de alto valor percebido e retomar o meio de semana.",
+    channels: "Meta Ads (cardápio próprio + remarketing) · Google Maps"
   },
   {
+    index: "02",
     month: "Fevereiro",
-    dates: ["06–10/02 • Carnaval", "09/02 • Dia Mundial da Pizza"],
-    summary: "Carnaval 06–10/02; 09/02 é o Dia Mundial da Pizza (cai na terça de Carnaval); volta às aulas e retomada do Polo Industrial."
+    theme: "Data Proprietária & Quaresma",
+    dates: ["06–10/02 · Carnaval", "09/02 · Dia Mundial da Pizza", "12/02 · Início da Quaresma"],
+    behavior: "Dia Mundial da Pizza cai na terça de Carnaval; volta às aulas, retomada do Polo Industrial e demanda sem carne às sextas.",
+    focus: "Concentrar força criativa na data proprietária do segmento (09/02) e abrir a vitrine de sabores sem carne na Quaresma.",
+    channels: "Meta Ads (vídeos campeões + carrossel) · Google Busca"
   },
   {
+    index: "03",
     month: "Março",
-    dates: ["08/03 • Dia da Mulher", "Quaresma (sextas)", "28/03 • Páscoa"],
-    summary: "Dia da Mulher (08/03), Quaresma (sextas sem carne para parte do público) e Páscoa (28/03); empresas retomam confraternizações e treinamentos."
+    theme: "Salão Corporativo & Datas Afetivas",
+    dates: ["08/03 · Dia da Mulher", "Sextas · Quaresma (até 26/03)", "28/03 · Páscoa"],
+    behavior: "Empresas retomam confraternizações e treinamentos; procura por rodízio para grupos de amigas, casais e famílias.",
+    focus: "Preencher terças a quintas com reservas B2B do Polo Industrial, celebrar o Mês da Mulher e preparar a escala do Q2.",
+    channels: "Meta Ads (B2B + local) · Google + WhatsApp Reservas"
+  }
+];
+
+export interface FocusedCampaignSummary {
+  tag: string;
+  name: string;
+  period: string;
+  summary: string;
+  offer: string;
+  channelAndTarget: string;
+  creative: string;
+  expectedOutcome: string;
+}
+
+export interface Q1CampaignMonthBlock {
+  index: string;
+  month: string;
+  year: string;
+  headline: string;
+  budgetFocus: string;
+  keyContext: string;
+  campaigns: FocusedCampaignSummary[];
+}
+
+export const q1CampaignPlanByMonth: Q1CampaignMonthBlock[] = [
+  {
+    index: "01",
+    month: "Janeiro",
+    year: "2027",
+    headline: "Reabertura rápida e ataque à ociosidade",
+    budgetFocus: "Máximo 2 frentes simultâneas · Foco total no delivery",
+    keyContext: "Com verba enxuta (R$ 4.500 Meta + R$ 500 Google), concentramos janeiro em reativar quem já comprou em 2026 e consolidar terça a quinta.",
+    campaigns: [
+      {
+        tag: "Campanha 01 · Sazonal",
+        name: '"O Recanto Voltou"',
+        period: "06 a 20/01 (Reabertura)",
+        summary: "Recuperar o ritmo imediato após o recesso (21/12–05/01) e puxar a meta de 600 pedidos digitais no mês.",
+        offer: "Cupom de retorno para clientes da base + combo família de valor percebido.",
+        channelAndTarget: "Meta Ads (conversão no cardápio próprio) + remarketing de compradores de 2026.",
+        creative: 'Vídeo do forno acendendo, equipe voltando e primeira pizza saindo ("o forno voltou a aquecer").',
+        expectedOutcome: "Pico de recompra concentrado nas 2 primeiras semanas."
+      },
+      {
+        tag: "Campanha 02 · Meio de Semana",
+        name: '"Terça é Dia de Recanto"',
+        period: "Contínua · Terça a Quinta (17h–21h)",
+        summary: "Atacar diretamente a ociosidade de terça a quinta com a oferta já validada em 2026.",
+        offer: "2 pizzas grandes + refri grátis no raio de até 10 km.",
+        channelAndTarget: "Meta Ads (programação ter–qui, 25–54 anos, trabalhadores e casais) + Google Maps.",
+        creative: '"Sem cozinhar hoje" — vídeo de família chegando cansada e abrindo a caixa.',
+        expectedOutcome: "Sustentar volume recorrente fora do pico de sexta a domingo."
+      }
+    ]
+  },
+  {
+    index: "02",
+    month: "Fevereiro",
+    year: "2027",
+    headline: "Data proprietária e virada da Quaresma",
+    budgetFocus: "Máximo 2 frentes simultâneas · Verba em picos específicos",
+    keyContext: "Ao invés de pulverizar testes, fevereiro concentra mídia na maior data do setor (09/02) e capta o público da Quaresma nas sextas.",
+    campaigns: [
+      {
+        tag: "Campanha 01 · Sazonal Âncora",
+        name: '"Dia Mundial da Pizza"',
+        period: "01 a 09/02 (Terça de Carnaval)",
+        summary: "Explorar a data proprietária do segmento para gerar pico de pedidos justamente em uma terça-feira de feriado.",
+        offer: "Pizza doce de cortesia acima de valor mínimo no delivery ou sabor especial do dia.",
+        channelAndTarget: "Meta Ads (raio de 10 km, 25–54 anos + base ativa) e apoio Google local.",
+        creative: "Vídeo dos campeões comprovados (Rodízio e Morango com Chocolate).",
+        expectedOutcome: "Alta conversão imediata usando os criativos que mais venderam em 2026."
+      },
+      {
+        tag: "Campanha 02 · Sazonal Recorrente",
+        name: '"Sexta Sem Carne"',
+        period: "12/02 a 26/03 (Sextas de Quaresma)",
+        summary: "Captar a parcela do público que evita carne às sextas-feiras durante toda a Quaresma.",
+        offer: "Seleção de pizzas artesanais de queijos, vegetais e atum com borda de requeijão grátis.",
+        channelAndTarget: "Meta Ads segmentado para sextas-feiras + cardápio digital.",
+        creative: "Carrossel direto dos sabores sem carne com preço visível.",
+        expectedOutcome: "Proteger a conversão das sextas-feiras sem criar atrito de oferta."
+      }
+    ]
+  },
+  {
+    index: "03",
+    month: "Março",
+    year: "2027",
+    headline: "Salão cheio na semana e força em grupos",
+    budgetFocus: "Máximo 2 frentes simultâneas · Salão ter–qui + CRM",
+    keyContext: "Com as empresas e rotinas normalizadas, março direciona mídia para grupos femininos, reservas B2B de terça a quinta e recompra automática.",
+    campaigns: [
+      {
+        tag: "Campanha 01 · Sazonal",
+        name: '"Mês da Mulher"',
+        period: "01 a 08/03",
+        summary: "Puxar fluxo qualificado de rodízio para grupos de amigas e casais na primeira semana de março.",
+        offer: "Sobremesa ou drink de cortesia para mesas de mulheres no rodízio.",
+        channelAndTarget: "Meta Ads (público feminino 25–54 anos em Jundiaí e região Oeste).",
+        creative: "Reels no salão destacando o clima de celebração, mesas montadas e sobremesas.",
+        expectedOutcome: "Aumento de mesas coletivas no salão durante a semana do dia 08/03."
+      },
+      {
+        tag: "Campanha 02 · Salão B2B & Grupos",
+        name: '"Rodízio Corporativo & Domingo em Família"',
+        period: "Março (Ter–Qui B2B + Domingos pós-culto)",
+        summary: "Unir reservas corporativas do Polo Industrial de terça a quinta com grupos de igreja aos domingos e recuperação automática no CRM.",
+        offer: "Pacote por pessoa para grupos 15+ (ter–qui) + reserva antecipada pelo WhatsApp para famílias/igrejas + recompra de inativos (30 dias).",
+        channelAndTarget: 'Meta (geolocalização nos polos industriais + local) + Google ("restaurante para confraternização Jundiaí").',
+        creative: 'Mesa grande servida ("salão sem fila para o seu grupo") + fluxo de reserva rápida.',
+        expectedOutcome: "Salão ocupado nos dias fracos com ticket coletivo e base ativa para o Q2."
+      }
+    ]
   }
 ];
 
@@ -281,106 +417,125 @@ export interface CampaignCardItem {
 export const campaignGroupsByMonth: {
   monthLabel: string;
   campaigns: CampaignCardItem[];
-}[] = [
+}[] = q1CampaignPlanByMonth.map((block) => ({
+  monthLabel: `${block.month} / ${block.year}`,
+  campaigns: block.campaigns.map((c, idx) => ({
+    number: `Campanha ${idx + 1}`,
+    name: c.name,
+    period: c.period,
+    objective: c.summary,
+    channel: c.channelAndTarget,
+    offer: c.offer,
+    creative: c.creative,
+    expectation: c.expectedOutcome
+  }))
+}));
+
+export interface Q1MonthlyRoadmapItem {
+  index: string;
+  month: string;
+  campaignsCovered: string;
+  deliverables: string[];
+  premises: string[];
+  risksAndAttention: string[];
+  expectedResults: string[];
+  newIdeasApplied: string[];
+}
+
+export const q1MonthlyRoadmap: Q1MonthlyRoadmapItem[] = [
   {
-    monthLabel: "Janeiro / 2027",
-    campaigns: [
-      {
-        number: "Campanha 1",
-        name: '"O Recanto Voltou"',
-        period: "Reabertura, 06 a 20/01",
-        objective: "Recuperar o ritmo depois do recesso e bater 600 pedidos em janeiro.",
-        channel: "Meta (conversão no cardápio próprio) + remarketing de quem comprou em 2026.",
-        offer: "Cupom de retorno para clientes da base + combo família.",
-        creative: 'Vídeo do forno acendendo, equipe voltando, primeira pizza saindo ("o forno voltou a aquecer").',
-        expectation: "Pico de recompra nas 2 primeiras semanas."
-      },
-      {
-        number: "Campanha 2",
-        name: '"Terça é Dia de Recanto"',
-        period: "Contínua, ter a qui",
-        objective: "Atacar a ociosidade do meio de semana.",
-        channel: "Meta (vendas) com programação de anúncios de terça a quinta, 17h às 21h; Google Maps.",
-        offer: "2 pizzas grandes + refri grátis (já validada).",
-        segmentation: "Raio de 10 km, 25–54 anos, trabalhadores e casais.",
-        creative: '"Sem cozinhar hoje" — vídeo de família chegando cansada e abrindo a caixa.'
-      },
-      {
-        number: "Campanha 3",
-        name: '"Rodízio Corporativo"',
-        period: "B2B, jan–mar",
-        objective: "Reservas de empresas do Polo Industrial e Distrito Industrial para confraternizações, aniversariantes do mês e equipes.",
-        channel: 'Meta (interesses profissionais + geolocalização nos polos), Google ("restaurante para confraternização Jundiaí"), LP ou formulário de reserva.',
-        offer: "Pacote por pessoa para grupos acima de 15 de terça a quinta.",
-        expectation: "Salão ocupado em dias fracos, com ticket coletivo."
-      }
+    index: "01",
+    month: "Janeiro",
+    campaignsCovered: '"O Recanto Voltou" + "Terça é Dia de Recanto"',
+    deliverables: [
+      "Reabertura (06/01) com campanha de retorno para base 2026",
+      "Ativação contínua de terça a quinta (2 grandes + refri grátis)",
+      "Nova captação audiovisual no salão e forno a lenha",
+      "Migração do novo cardápio digital/CRM e base de recuperação de carrinho"
+    ],
+    premises: [
+      "Planilha de CMV/DRE por sabor preenchida no recesso",
+      "Agenda da nova captação audiovisual confirmada",
+      "Verba concentrada em no máximo 2 campanhas para evitar dispersão"
+    ],
+    risksAndAttention: [
+      "Pré-requisito de margem: não lançar combos agressivos sem validar CMV por sabor",
+      "Evitar combos que canibalizem o cupom BEMVINDO10 (como o combo de R$ 89)",
+      "Não pulverizar a verba de R$ 4.500 Meta + R$ 500 Google em muitos testes paralelos"
+    ],
+    expectedResults: [
+      "600 pedidos digitais e R$ 60 mil faturados via campanhas no mês",
+      "Pico de recompra nas 2 primeiras semanas após o recesso",
+      "Retomada previsível do delivery de terça a quinta"
+    ],
+    newIdeasApplied: [
+      "Programa de fidelidade no novo cardápio (a cada 10 pedidos, 1 pizza)",
+      "Mensagens automáticas de carrinho abandonado e inativos (30 dias) assim que o CRM entrar no ar"
     ]
   },
   {
-    monthLabel: "Fevereiro / 2027",
-    campaigns: [
-      {
-        number: "Campanha 4",
-        name: '"Dia Mundial da Pizza"',
-        period: "01 a 09/02",
-        objective: "Data proprietária para o segmento.",
-        offer: "Pizza doce de cortesia acima de X no delivery ou sabor especial do dia.",
-        creative: "Vídeo dos campeões (Rodízio e Morango com Chocolate) — formato que já vendeu mais."
-      },
-      {
-        number: "Campanha 7",
-        name: '"Sexta Sem Carne"',
-        period: "Quaresma, 12/02 a 26/03",
-        objective: "Sabores de queijos, vegetais e atum nas sextas.",
-        creative: "Carrossel dos sabores sem carne com preço."
-      }
+    index: "02",
+    month: "Fevereiro",
+    campaignsCovered: '"Dia Mundial da Pizza" + "Sexta Sem Carne" (Quaresma)',
+    deliverables: [
+      "Campanha âncora do Dia Mundial da Pizza (01 a 09/02)",
+      "Início da campanha Sexta Sem Carne para a Quaresma (12/02)",
+      "Venda de espaço nas telas dos tablets das mesas (3 anunciantes locais)"
+    ],
+    premises: [
+      "Tabela de preço definida pelo Recanto para o espaço publicitário nos tablets",
+      "Definição da oferta/valor mínimo da pizza doce de cortesia para 09/02"
+    ],
+    risksAndAttention: [
+      "09/02 cai na terça de Carnaval (06–10/02): ajustar escala de mídia ao comportamento do feriado",
+      "Capacidade do salão aos sábados: segurar mídia de salão sempre que a casa estiver cheia",
+      "Evitar posts estáticos genéricos; priorizar vídeos Food Porn de 15–30s"
+    ],
+    expectedResults: [
+      "Pico de pedidos em 09/02 apoiado nos formatos campeões (Rodízio e Morango)",
+      "Receita adicional recorrente com 3 anunciantes locais nos tablets",
+      "Demanda de sextas protegida na Quaresma com queijos, vegetais e atum"
+    ],
+    newIdeasApplied: [
+      'Lançamento do cardápio rotativo "pizza do mês"'
     ]
   },
   {
-    monthLabel: "Março / 2027 & Sempre Ativas",
-    campaigns: [
-      {
-        number: "Campanha 6",
-        name: '"Mês da Mulher"',
-        period: "01 a 08/03",
-        objective: "Rodízio para grupos de amigas e casais.",
-        offer: "Sobremesa ou drink de cortesia para mesas de mulheres."
-      },
-      {
-        number: "Campanha 5",
-        name: '"Domingo em Família"',
-        period: "Contínua",
-        objective: "Grupos de igreja e famílias grandes no pós-culto.",
-        creative: 'Mesa grande, "salão sem fila para o seu grupo"; reserva antecipada pelo WhatsApp.'
-      },
-      {
-        number: "Campanha 8",
-        name: "Recuperação de Carrinho e Recompra",
-        period: "Sempre ativa",
-        objective: "Recuperar carrinhos abandonados e reativar clientes inativos.",
-        implementation: "Remarketing de carrinho abandonado e clientes inativos há 30 dias; mensagens automáticas assim que o novo cardápio/CRM estiver no ar."
-      }
+    index: "03",
+    month: "Março",
+    campaignsCovered: '"Mês da Mulher" + "Rodízio Corporativo & Domingo em Família"',
+    deliverables: [
+      "Campanha Mês da Mulher (01 a 08/03) no rodízio",
+      "Campanha B2B para empresas do Polo/Distrito Industrial + reservas de domingo",
+      "Ação de Páscoa (28/03) e encerramento da Quaresma (26/03)",
+      "Leitura consolidada do Q1 e plano de escala do Q2 (R$ 5–6 mil/mês no Meta)"
+    ],
+    premises: [
+      "Separação de CNPJ do Recanto Pizza Express",
+      "LP ou fluxo rápido de reserva antecipada pelo WhatsApp para grupos 15+"
+    ],
+    risksAndAttention: [
+      "Garantir que 60% do faturamento não siga dependente apenas de sex–dom",
+      "Segurar mídia de salão aos sábados quando houver fila orgânica",
+      "Manter exclusão de público acima de 54 anos nos anúncios para controlar frequência"
+    ],
+    expectedResults: [
+      "Salão ocupado de terça a quinta com ticket coletivo corporativo",
+      "Fluxo constante de grupos de igreja aos domingos pós-culto",
+      "Base estruturada para escalar rumo aos R$ 595 mil/mês (+R$ 135 mil)"
+    ],
+    newIdeasApplied: [
+      "Parceria ativa com igrejas da região para grupos de domingo",
+      "Aniversariante do mês ganha rodízio acompanhado de grupo pagante"
     ]
   }
 ];
 
-export const roadmapTableRows = [
-  {
-    month: "Janeiro",
-    v4Deliverables: "Reabertura; nova captação audiovisual; migração do cardápio digital/CRM; campanha corporativa no ar",
-    recantoDependencies: "Planilha de CMV/DRE preenchida no recesso; agenda da captação"
-  },
-  {
-    month: "Fevereiro",
-    v4Deliverables: "Dia Mundial da Pizza; Quaresma; venda de espaço nas telas dos tablets (3 anunciantes locais)",
-    recantoDependencies: "Tabela de preço do espaço publicitário"
-  },
-  {
-    month: "Março",
-    v4Deliverables: "Mês da Mulher; Páscoa; leitura do trimestre e plano Q2 com verba escalada",
-    recantoDependencies: "Separação de CNPJ do Recanto Pizza Express"
-  }
-];
+export const roadmapTableRows = q1MonthlyRoadmap.map((item) => ({
+  month: item.month,
+  v4Deliverables: item.deliverables.join("; "),
+  recantoDependencies: item.premises.join("; ")
+}));
 
 export const nextStepsAndIdeas = {
   newIdeas: [

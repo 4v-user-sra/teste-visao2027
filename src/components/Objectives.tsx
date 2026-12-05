@@ -1,16 +1,49 @@
-import { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'motion/react';
-import { vision2027Data, seasonalityStrip, campaignGroupsByMonth } from '../data';
+import { useEffect, useRef, useState } from 'react';
+import { motion, useScroll, useSpring, useTransform } from 'motion/react';
+import { vision2027Data, seasonalityStrip, q1CampaignPlanByMonth } from '../data';
 import { FadeIn } from './FadeIn';
 import { Target, CalendarDays } from 'lucide-react';
 
 export function Objectives() {
   const visionRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
+  const { scrollYProgress: visionScroll } = useScroll({
     target: visionRef,
     offset: ['start end', 'end start'],
   });
-  const decorY = useTransform(scrollYProgress, [0, 1], [-30, 45]);
+  const decorY = useTransform(visionScroll, [0, 1], [-30, 45]);
+
+  // Zig-zag scroll track for Q1 Campaign Plan
+  const campaignTrackRef = useRef<HTMLDivElement>(null);
+  const [trackHeight, setTrackHeight] = useState(1100);
+
+  useEffect(() => {
+    const el = campaignTrackRef.current;
+    if (!el) return;
+
+    const updateHeight = () => setTrackHeight(el.offsetHeight);
+    updateHeight();
+
+    const observer = new ResizeObserver(updateHeight);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const { scrollYProgress: campaignScroll } = useScroll({
+    target: campaignTrackRef,
+    offset: ['start center', 'end center'],
+  });
+
+  const smoothCampaignProgress = useSpring(campaignScroll, {
+    stiffness: 160,
+    damping: 26,
+    restDelta: 0.001,
+  });
+
+  const orbY = useTransform(
+    smoothCampaignProgress,
+    [0, 1],
+    [0, Math.max(0, trackHeight - 24)],
+  );
 
   return (
     <>
@@ -105,10 +138,10 @@ export function Objectives() {
         </div>
       </section>
 
-      {/* SECTION 7: CALENDÁRIO DE SAZONALIDADE JAN–MAR (FAIXA HORIZONTAL) */}
+      {/* SECTION 7: CALENDÁRIO DE SAZONALIDADE JAN–MAR (3 LADO A LADO ELABORADO) */}
       <section
         id="sazonalidade"
-        className="py-24 md:py-28 px-6 md:px-14 bg-brand-black text-brand-ivory border-b border-brand-gold/15"
+        className="py-24 md:py-32 px-6 md:px-14 bg-brand-black text-brand-ivory border-b border-brand-gold/15"
       >
         <div className="max-w-6xl mx-auto">
           <FadeIn>
@@ -119,51 +152,90 @@ export function Objectives() {
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-heading font-bold text-brand-ivory mb-4">
               Calendário de Sazonalidade (Jan–Mar)
             </h2>
-            <p className="text-base md:text-lg text-brand-ivory/75 max-w-2xl leading-relaxed mb-12">
-              Datas-chave e comportamento de consumo que guiam as ofertas do primeiro trimestre.
+            <p className="text-base md:text-lg text-brand-ivory/75 max-w-2xl leading-relaxed mb-14">
+              Leitura detalhada de datas-chave, comportamento de consumo e alavancas comerciais de cada mês do primeiro trimestre.
             </p>
           </FadeIn>
 
-          {/* Horizontal Connected Strip */}
+          {/* Horizontal 3-Column Connected Calendar */}
           <FadeIn delay={0.1}>
             <div className="relative">
-              {/* Horizontal connector track on desktop */}
               <div
                 aria-hidden="true"
-                className="hidden md:block absolute top-6 left-8 right-8 h-[2px] bg-gradient-to-r from-brand-gold via-brand-gold-light to-v4-red/80"
+                className="hidden md:block absolute top-6 left-10 right-10 h-[2px] bg-gradient-to-r from-brand-gold via-brand-gold-light to-v4-red/85"
               />
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 relative z-10">
-                {seasonalityStrip.map((item, idx) => (
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 relative z-10 items-stretch">
+                {seasonalityStrip.map((item) => (
                   <div
                     key={item.month}
-                    className="bg-brand-surface border border-brand-gold/25 rounded-[14px] p-6 md:p-7 flex flex-col"
+                    className="bg-brand-surface border border-brand-gold/25 hover:border-brand-gold/50 transition-colors rounded-[14px] p-6 md:p-7 flex flex-col justify-between"
                   >
-                    <div className="flex items-center gap-3 mb-5">
-                      <span className="w-4 h-4 rounded-full bg-brand-gold border-4 border-brand-black shrink-0" />
-                      <span className="text-xs font-mono font-bold uppercase tracking-widest text-brand-gold tabular-nums">
-                        Mês 0{idx + 1} · 2027
-                      </span>
-                    </div>
-
-                    <h3 className="text-2xl md:text-3xl font-heading font-bold text-brand-ivory mb-4">
-                      {item.month}
-                    </h3>
-
-                    <div className="flex flex-wrap gap-2 mb-5 pb-4 border-b border-brand-gold/15">
-                      {item.dates.map((dateTag) => (
-                        <span
-                          key={dateTag}
-                          className="text-xs font-bold uppercase tracking-wider text-brand-gold-light bg-brand-gold/10 border border-brand-gold/30 px-2.5 py-1 rounded-[6px]"
-                        >
-                          {dateTag}
+                    <div>
+                      {/* Month Header + Node */}
+                      <div className="flex items-center justify-between gap-3 mb-5">
+                        <div className="flex items-center gap-3">
+                          <span className="w-4 h-4 rounded-full bg-brand-gold border-4 border-brand-black shrink-0" />
+                          <span className="text-xs font-mono font-bold uppercase tracking-widest text-brand-gold tabular-nums">
+                            {item.index} · 2027
+                          </span>
+                        </div>
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-brand-ivory/60">
+                          Q1
                         </span>
-                      ))}
+                      </div>
+
+                      <h3 className="text-2xl md:text-3xl font-heading font-bold text-brand-ivory mb-1">
+                        {item.month}
+                      </h3>
+                      <p className="text-sm font-semibold text-brand-gold-light mb-6 pb-4 border-b border-brand-gold/15">
+                        {item.theme}
+                      </p>
+
+                      {/* Key Dates */}
+                      <div className="mb-5">
+                        <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-gold mb-2.5">
+                          Datas-chave
+                        </div>
+                        <ul className="space-y-1.5">
+                          {item.dates.map((dateStr) => (
+                            <li
+                              key={dateStr}
+                              className="flex items-start gap-2.5 text-sm font-medium text-brand-ivory"
+                            >
+                              <span className="mt-2 w-1.5 h-1.5 rounded-full bg-v4-red shrink-0" />
+                              <span>{dateStr}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      {/* Consumer Behavior */}
+                      <div className="mb-5 pt-4 border-t border-brand-gold/10">
+                        <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-gold/80 mb-1.5">
+                          Comportamento
+                        </div>
+                        <p className="text-sm text-brand-ivory/80 leading-relaxed">
+                          {item.behavior}
+                        </p>
+                      </div>
+
+                      {/* Strategic Focus */}
+                      <div className="mb-5 pt-4 border-t border-brand-gold/10">
+                        <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-gold/80 mb-1.5">
+                          Direcionamento
+                        </div>
+                        <p className="text-sm text-brand-ivory/90 leading-relaxed font-medium">
+                          {item.focus}
+                        </p>
+                      </div>
                     </div>
 
-                    <p className="text-sm text-brand-ivory/85 leading-relaxed">
-                      {item.summary}
-                    </p>
+                    {/* Footer Channel Note */}
+                    <div className="pt-4 border-t border-brand-gold/15 text-xs text-brand-ivory/65 font-medium">
+                      <span className="text-brand-gold font-bold">Canais: </span>
+                      {item.channels}
+                    </div>
                   </div>
                 ))}
               </div>
@@ -172,10 +244,10 @@ export function Objectives() {
         </div>
       </section>
 
-      {/* SECTION 8: PLANO DE CAMPANHAS JAN–MAR */}
+      {/* SECTION 8: PLANO DE CAMPANHAS JAN–MAR (ZIGUE-ZAGUE COM LINHA DE SCROLL) */}
       <section
         id="campanhas"
-        className="py-24 md:py-32 px-6 md:px-14 bg-brand-surface text-brand-ivory border-b border-brand-gold/15"
+        className="py-24 md:py-32 px-6 md:px-14 bg-brand-surface text-brand-ivory relative overflow-hidden border-b border-brand-gold/15"
       >
         <div className="max-w-6xl mx-auto">
           <FadeIn>
@@ -183,82 +255,166 @@ export function Objectives() {
               07 · Plano de Campanhas Q1 2027
             </p>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-heading font-bold text-brand-ivory mb-4">
-              Plano de Campanhas (Jan–Mar)
+              Foco Mensal de Campanhas (Jan–Mar)
             </h2>
-            <p className="text-base md:text-lg text-brand-ivory/75 max-w-3xl leading-relaxed mb-16">
-              Todas as frentes estruturadas por mês — com período, objetivo, canal, oferta, criativos e resultado esperado.
+            <p className="text-base md:text-lg text-brand-ivory/75 max-w-3xl leading-relaxed mb-16 md:mb-20">
+              Para respeitar o orçamento e evitar dispersão em testes simultâneos, cada mês concentra verba em no máximo 1 a 2 campanhas sazonais e específicas.
             </p>
           </FadeIn>
 
-          <div className="space-y-16">
-            {campaignGroupsByMonth.map((group) => (
-              <div key={group.monthLabel}>
-                <FadeIn>
-                  <div className="flex items-center justify-between gap-4 pb-4 mb-8 border-b border-brand-gold/25">
-                    <h3 className="text-2xl sm:text-3xl font-heading font-bold text-brand-gold-light">
-                      {group.monthLabel}
-                    </h3>
-                    <span className="text-xs font-mono font-bold uppercase tracking-widest text-brand-gold tabular-nums">
-                      {group.campaigns.length}{' '}
-                      {group.campaigns.length === 1 ? 'campanha' : 'campanhas'}
-                    </span>
-                  </div>
-                </FadeIn>
+          {/* Alternating Zig-Zag Track */}
+          <div ref={campaignTrackRef} className="relative pb-6">
+            {/* Base Line (left on mobile, center on desktop) */}
+            <div
+              aria-hidden="true"
+              className="absolute top-0 bottom-0 left-4 md:left-1/2 w-[2px] -translate-x-1/2 bg-brand-gold/15"
+            />
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-                  {group.campaigns.map((camp, cIdx) => {
-                    const fields = [
-                      { label: 'Período', value: camp.period },
-                      { label: 'Objetivo', value: camp.objective },
-                      { label: 'Canal', value: camp.channel },
-                      { label: 'Oferta', value: camp.offer },
-                      { label: 'Segmentação', value: camp.segmentation },
-                      { label: 'Ideia de Criativo', value: camp.creative },
-                      { label: 'O que esperar', value: camp.expectation },
-                      { label: 'Implementação', value: camp.implementation },
-                    ].filter((f): f is { label: string; value: string } => Boolean(f.value));
+            {/* Luminous Scroll Fill Line */}
+            <motion.div
+              aria-hidden="true"
+              style={{ scaleY: smoothCampaignProgress }}
+              className="origin-top absolute top-0 bottom-0 left-4 md:left-1/2 w-[2px] -translate-x-1/2 bg-gradient-to-b from-brand-gold via-brand-gold-light to-v4-red"
+            />
 
-                    return (
-                      <FadeIn
-                        key={camp.number}
-                        delay={cIdx * 0.06}
-                        className="bg-brand-black border border-brand-gold/25 hover:border-brand-gold/55 rounded-[14px] p-6 md:p-8 flex flex-col justify-between transition-colors"
-                      >
-                        <div>
-                          <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-brand-gold/15">
-                            <span className="text-xs font-bold uppercase tracking-[0.18em] text-v4-red">
-                              {camp.number}
+            {/* Descending Glowing Orb */}
+            <motion.div
+              aria-hidden="true"
+              style={{ y: orbY }}
+              className="pointer-events-none absolute top-0 left-4 md:left-1/2 -translate-x-1/2 z-20 flex items-center justify-center w-6 h-6"
+            >
+              <span className="w-6 h-6 rounded-full bg-brand-gold/30 blur-[5px] absolute" />
+              <span className="w-3.5 h-3.5 rounded-full bg-brand-gold-light border-2 border-brand-black shadow-[0_0_16px_rgba(252,226,124,0.95)] relative" />
+            </motion.div>
+
+            {/* Stacked Month Quadrants Alternating Sides */}
+            <div className="space-y-16 md:space-y-24">
+              {q1CampaignPlanByMonth.map((block, idx) => {
+                const monthOnLeft = idx % 2 === 0;
+
+                return (
+                  <div
+                    key={block.month}
+                    className="relative grid grid-cols-1 md:grid-cols-2 items-start gap-y-6"
+                  >
+                    {/* Node Marker on Track */}
+                    <div
+                      aria-hidden="true"
+                      className="absolute top-7 left-4 md:left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-brand-gold border-2 border-brand-black z-10"
+                    />
+
+                    {/* Quadrant 1: Month Anchor & Strategy Summary */}
+                    <div
+                      className={`pl-12 md:pl-0 md:row-start-1 ${
+                        monthOnLeft
+                          ? 'md:col-start-1 md:pr-12'
+                          : 'md:col-start-2 md:pl-12'
+                      }`}
+                    >
+                      <FadeIn yOffset={28}>
+                        <div className="bg-brand-black border border-brand-gold/40 rounded-[14px] p-7 md:p-8">
+                          <div className="flex items-center justify-between gap-2 text-xs font-mono font-bold uppercase tracking-[0.2em] text-brand-gold mb-3 tabular-nums">
+                            <span>
+                              Mês {block.index} · {block.year}
                             </span>
-                            <span className="text-xs font-semibold text-brand-gold">
+                            <span className="text-v4-red font-body tracking-wider">
+                              {block.campaigns.length} frentes
+                            </span>
+                          </div>
+
+                          <h3 className="text-3xl sm:text-4xl font-heading font-bold text-brand-gold-light mb-3">
+                            {block.month}
+                          </h3>
+
+                          <p className="text-lg font-heading font-semibold text-brand-ivory mb-4">
+                            {block.headline}
+                          </p>
+
+                          <div className="pt-4 border-t border-brand-gold/15 space-y-3">
+                            <div className="text-xs font-bold uppercase tracking-wider text-brand-gold">
+                              {block.budgetFocus}
+                            </div>
+                            <p className="text-sm text-brand-ivory/80 leading-relaxed">
+                              {block.keyContext}
+                            </p>
+                          </div>
+                        </div>
+                      </FadeIn>
+                    </div>
+
+                    {/* Quadrant 2: Stacked Campaign Summaries (1 to 2 per month) */}
+                    <div
+                      className={`pl-12 md:pl-0 md:row-start-1 space-y-5 ${
+                        monthOnLeft
+                          ? 'md:col-start-2 md:pl-12'
+                          : 'md:col-start-1 md:pr-12'
+                      }`}
+                    >
+                      {block.campaigns.map((camp, cIdx) => (
+                        <FadeIn
+                          key={camp.name}
+                          delay={0.06 + cIdx * 0.08}
+                          yOffset={24}
+                          className="bg-brand-black/90 border border-brand-gold/20 hover:border-brand-gold/45 transition-colors rounded-[14px] p-6 md:p-7"
+                        >
+                          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-brand-gold/15 text-xs">
+                            <span className="font-bold uppercase tracking-[0.16em] text-v4-red">
+                              {camp.tag}
+                            </span>
+                            <span className="font-semibold text-brand-gold">
                               {camp.period}
                             </span>
                           </div>
 
-                          <h4 className="text-xl sm:text-2xl font-heading font-bold text-brand-ivory mb-6 leading-snug">
+                          <h4 className="text-xl sm:text-2xl font-heading font-bold text-brand-ivory mb-2.5">
                             {camp.name}
                           </h4>
 
-                          <dl className="space-y-3.5">
-                            {fields
-                              .filter((f) => f.label !== 'Período')
-                              .map((field) => (
-                                <div key={field.label}>
-                                  <dt className="text-[11px] font-bold uppercase tracking-wider text-brand-gold/80 mb-0.5">
-                                    {field.label}
-                                  </dt>
-                                  <dd className="text-sm text-brand-ivory/85 leading-relaxed">
-                                    {field.value}
-                                  </dd>
-                                </div>
-                              ))}
+                          <p className="text-sm md:text-[15px] text-brand-ivory/90 leading-relaxed mb-5">
+                            {camp.summary}
+                          </p>
+
+                          <dl className="space-y-3 text-sm pt-4 border-t border-brand-gold/10">
+                            <div>
+                              <dt className="text-[11px] font-bold uppercase tracking-wider text-brand-gold/80">
+                                Oferta
+                              </dt>
+                              <dd className="text-brand-ivory/85 leading-relaxed">
+                                {camp.offer}
+                              </dd>
+                            </div>
+                            <div>
+                              <dt className="text-[11px] font-bold uppercase tracking-wider text-brand-gold/80">
+                                Canal &amp; Segmentação
+                              </dt>
+                              <dd className="text-brand-ivory/85 leading-relaxed">
+                                {camp.channelAndTarget}
+                              </dd>
+                            </div>
+                            <div>
+                              <dt className="text-[11px] font-bold uppercase tracking-wider text-brand-gold/80">
+                                Criativo
+                              </dt>
+                              <dd className="text-brand-ivory/85 leading-relaxed">
+                                {camp.creative}
+                              </dd>
+                            </div>
+                            <div>
+                              <dt className="text-[11px] font-bold uppercase tracking-wider text-brand-gold/80">
+                                Resultado Esperado
+                              </dt>
+                              <dd className="text-brand-gold-light font-medium leading-relaxed">
+                                {camp.expectedOutcome}
+                              </dd>
+                            </div>
                           </dl>
-                        </div>
-                      </FadeIn>
-                    );
-                  })}
-                </div>
-              </div>
-            ))}
+                        </FadeIn>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>

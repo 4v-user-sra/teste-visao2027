@@ -1,7 +1,6 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { presentationMeta } from '../data';
-import { RecantoLogo } from './BrandLogos';
 import { ArrowDown } from 'lucide-react';
 
 export function Hero() {
@@ -34,26 +33,8 @@ export function Hero() {
       />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(229,178,59,0.08),transparent_55%)] pointer-events-none" />
 
-      {/* Top Bar: Client Logo */}
-      <motion.header
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: 'easeOut' }}
-        className="max-w-6xl mx-auto w-full relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-8 border-b border-brand-gold/15"
-      >
-        <RecantoLogo />
-      </motion.header>
-
       {/* Main Title Centerpiece */}
       <div className="max-w-6xl mx-auto w-full relative z-10 my-auto py-16 md:py-24">
-        <motion.p
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.08, ease: 'easeOut' }}
-          className="text-xs md:text-sm font-bold uppercase tracking-[0.22em] text-brand-gold mb-6"
-        >
-          {presentationMeta.clientTagline}
-        </motion.p>
 
         <motion.h1
           initial={{ opacity: 0, y: 28 }}
@@ -90,35 +71,8 @@ export function Hero() {
             Iniciar Apresentação
             <ArrowDown className="w-4 h-4" />
           </button>
-
-          <span className="text-xs md:text-sm text-brand-ivory/60 font-medium">
-            {presentationMeta.address}
-          </span>
         </motion.div>
       </div>
-
-      {/* Bottom Minimal Navigation Strip */}
-      <motion.nav
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.55, delay: 0.42, ease: 'easeOut' }}
-        aria-label="Navegação da apresentação"
-        className="max-w-6xl mx-auto w-full relative z-10 pt-6 border-t border-brand-gold/15 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-semibold uppercase tracking-widest text-brand-ivory/60"
-      >
-        <a href="#ficha" className="hover:text-brand-gold transition-colors">01. Ficha</a>
-        <span className="text-brand-gold/30">·</span>
-        <a href="#timeline" className="hover:text-brand-gold transition-colors">02. Timeline 2026</a>
-        <span className="text-brand-gold/30">·</span>
-        <a href="#resultados" className="hover:text-brand-gold transition-colors">03. Resultados</a>
-        <span className="text-brand-gold/30">·</span>
-        <a href="#aprendizados" className="hover:text-brand-gold transition-colors">04. Aprendizados</a>
-        <span className="text-brand-gold/30">·</span>
-        <a href="#visao-2027" className="hover:text-brand-gold transition-colors">05. Visão 2027</a>
-        <span className="text-brand-gold/30">·</span>
-        <a href="#campanhas" className="hover:text-brand-gold transition-colors">06. Campanhas Q1</a>
-        <span className="text-brand-gold/30">·</span>
-        <a href="#roadmap" className="hover:text-brand-gold transition-colors">07. Roadmap</a>
-      </motion.nav>
     </section>
   );
 }
